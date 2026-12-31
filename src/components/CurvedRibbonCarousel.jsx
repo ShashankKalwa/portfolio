@@ -241,6 +241,79 @@ const PROJECTS = [
       },
     ],
   },
+  {
+    id: 'photonshare',
+    title: 'PhotonShare',
+    subtitle: 'Offline Server-Less File Transfer (Android + Web PWA)',
+    badge: 'OFFLINE P2P + CRYPTO',
+    timeline: 'Kotlin + TypeScript • Zero Server',
+    accent: '#7C5CFF',
+    surfaceGradient: 'from-[#211938] via-[#171624] to-[#12161c]',
+    repoUrl: 'https://github.com/ShashankKalwa/PhotonShare',
+    demoUrl: 'https://photon-share.vercel.app',
+    summary: {
+      what: 'Offline, server-less file transfer app for Android and Web PWA with no backend.',
+      how: 'Turbo (Browser Link, Wi-Fi Direct Radar & WebRTC) plus encrypted RaptorQ QR codes.',
+      result: '40 passing Kotlin/TS protocol tests, offline Web PWA, and signed Android builds.',
+    },
+    architecture: {
+      title: 'Offline Hybrid Transfer Pipeline',
+      steps: [
+        { step: '01', name: 'Mode Select', detail: 'Explicit Turbo or Optical QR choice' },
+        { step: '02', name: 'Turbo LAN', detail: 'Browser Link · Wi-Fi Direct Radar · BLE' },
+        { step: '03', name: 'Optical QR', detail: 'RFC 6330 RaptorQ · Zstd · WASM & Kotlin' },
+        { step: '04', name: 'Encryption', detail: 'ECDH P-256 · Argon2id · AES-256-GCM' },
+      ],
+    },
+    problem:
+      'Cross-device file sharing typically relies on cloud relays, internet access, or companion desktop installations.',
+    approach:
+      'Built an offline Kotlin Android app (CameraX, Room, Wi-Fi Direct) and React + TypeScript PWA with Turbo mode (Local Browser Link HTTP with one-tap Allow/Block, Wi-Fi Direct DNS-SD Radar with optional BLE boost, pipelined TCP, ordered WebRTC DataChannel) and mandatory encrypted Optical RaptorQ fountain QR transfer.',
+    result:
+      'Verified cross-platform wire parity across shared protocol vectors with 40/40 automated tests (15 Vitest + 25 JUnit), an offline-precached 85-entry Vite PWA, and signed R8 Android APK/AAB builds.',
+    tags: [
+      'Kotlin',
+      'React',
+      'TypeScript',
+      'Vite PWA',
+      'RaptorQ (RFC 6330)',
+      'CameraX',
+      'ZXing',
+      'WebRTC',
+      'AES-256-GCM',
+      'Argon2id',
+    ],
+    metrics: [
+      {
+        label: 'TRANSFER MODES',
+        value: '2 MODES',
+        sub: 'Turbo (Browser Link, Wi-Fi Direct Radar, WebRTC) and mandatory encrypted Optical QR',
+        icon: Radio,
+        accent: '#7C5CFF',
+      },
+      {
+        label: 'CRYPTOGRAPHY',
+        value: 'AES-256-GCM',
+        sub: 'ECDH P-256 + HKDF-SHA256 in Radar/WebRTC; Argon2id KDF + AES-GCM in Optical QR',
+        icon: Lock,
+        accent: '#22D3EE',
+      },
+      {
+        label: 'CROSS-PLATFORM',
+        value: 'ANDROID + PWA',
+        sub: 'Kotlin + CameraX + Room app paired with offline TypeScript + WASM React PWA',
+        icon: Layers,
+        accent: '#C8705D',
+      },
+      {
+        label: 'VERIFIED SUITE',
+        value: '40 TESTS',
+        sub: '15 Vitest engine tests + 25 Android JUnit tests sharing deterministic protocol vectors',
+        icon: CheckCircle2,
+        accent: '#10B981',
+      },
+    ],
+  },
 ];
 
 function ArchitectureDiagramContent({ architecture, accent, monochrome }) {
@@ -280,7 +353,7 @@ function ArchitectureDiagramContent({ architecture, accent, monochrome }) {
         </svg>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {architecture.steps.map((node, idx) => (
           <div
             key={node.step}
@@ -587,7 +660,7 @@ export default function CurvedRibbonCarousel() {
         </div>
 
         {/* Concise Project Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {PROJECTS.map((project) => (
             <ProjectCard
               key={project.id}

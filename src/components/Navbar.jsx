@@ -30,7 +30,7 @@ export default function Navbar() {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { index: '01', label: 'Work', sub: 'VeritasAI · TradeX · PlantDoctor AI', href: '#work' },
+    { index: '01', label: 'Work', sub: '4 Full-Stack, AI & P2P Builds', href: '#work' },
     { index: '02', label: 'About', sub: 'Background & Stack', href: '#about' },
     { index: '03', label: 'Contact', sub: 'Get in touch', href: '#contact' },
   ];

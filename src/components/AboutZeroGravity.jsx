@@ -7,7 +7,7 @@ const TECH_GROUPS = [
   {
     label: 'Backend & Languages',
     accent: '#22D3EE',
-    items: ['Python', 'FastAPI', 'Java', 'C / C++', 'Node.js', 'Express'],
+    items: ['Python', 'FastAPI', 'Java', 'Kotlin', 'C / C++', 'Node.js', 'Express'],
   },
   {
     label: 'AI & ML Systems',
@@ -15,9 +15,9 @@ const TECH_GROUPS = [
     items: ['PyTorch', 'Gemini 2.5', 'HuggingFace', 'RAG Pipelines', 'pgvector', 'ONNX / TFLite'],
   },
   {
-    label: 'Frontend & State',
+    label: 'Frontend & Client',
     accent: '#7C5CFF',
-    items: ['React', 'Redux Toolkit', 'Vite', 'Tailwind CSS'],
+    items: ['React', 'TypeScript', 'Redux Toolkit', 'Vite', 'Tailwind CSS'],
   },
   {
     label: 'Data & DevOps',
